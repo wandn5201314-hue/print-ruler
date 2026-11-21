@@ -1,0 +1,10 @@
+{
+  "appId": "tw.yiys.printruler",
+  "appName": "列印尺規",
+  "webDir": "dist",
+  "backgroundColor": "#F7F3EA",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F7F3EA"
+  }
+}
