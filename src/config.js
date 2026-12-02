@@ -2,6 +2,6 @@
 export const APP = {
   name: '有點意思列印尺規',
   version: '2.0.0',
-  supportEmail: 'support@example.com', // TODO: 換成公司客服信箱
+  supportEmail: 'wandn5201314@gmail.com',
   legalUpdated: '2026 年 11 月 21 日',
 };
