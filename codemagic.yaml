@@ -12,15 +12,17 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: tw.yiys.printruler
-      node: latest
-      xcode: latest
+      node: 24.22.3
+      xcode: 27.2
     scripts:
       - name: 安裝套件並建置網頁
         script: |
-          npm install
+          set -eu
+          npm ci
           npm run build
       - name: 建立 iOS 專案（第一次）並產生圖示
         script: |
+          set -eu
           if [ ! -d ios ]; then npx cap add ios; fi
           npx capacitor-assets generate --ios
           npx cap sync ios

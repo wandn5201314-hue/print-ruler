@@ -21,10 +21,10 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.0.2",
-    "@capacitor/core": "latest",
-    "@capacitor/ios": "latest",
-    "@capacitor/share": "latest",
-    "@capacitor/filesystem": "latest"
+    "@capacitor/core": "9.0.0",
+    "@capacitor/ios": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/filesystem": "9.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
@@ -33,7 +33,10 @@
     "postcss": "^8.5.3",
     "autoprefixer": "^10.4.20",
     "tailwindcss-animate": "^1.0.7",
-    "@capacitor/cli": "latest",
-    "@capacitor/assets": "latest"
+    "@capacitor/cli": "9.0.0",
+    "@capacitor/assets": "4.0.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
