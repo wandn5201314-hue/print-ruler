@@ -52,7 +52,10 @@ export default function Home() {
   const [exportFormat, setExportFormat] = useState("pdf"); // "pdf" | "png"
   const [dpi, setDpi] = useState(600);                      // 300 | 600 | 1200
 
+  const [pngError, setPngError] = useState(false);
+
   const handleExport = () => {
+    setPngError(false);
     const common = {
       lengthCm, font, numberStyle, fontSize, fontWeight,
       template: null, lineStyle, showCalibBox,
@@ -61,7 +64,7 @@ export default function Home() {
       rulerLengthCm, rulerThickMm, offsetMm,
     };
     if (exportFormat === "png") {
-      generateRulerPng({ ...common, pxPerMm: dpi / 25.4 });
+      generateRulerPng({ ...common, pxPerMm: dpi / 25.4 }).catch(() => setPngError(true));
     } else {
       generateRulerPdf(common);
     }
@@ -260,6 +263,7 @@ export default function Home() {
             <Download className="w-4 h-4" />
             {exportFormat === "pdf" ? "儲存 / 列印 PDF" : `儲存 PNG・${dpi} DPI`}
           </Button>
+          {pngError && exportFormat === "png" && <p role="alert" className="mt-2 text-sm text-destructive">PNG 匯出失敗。請重試，或改用 PDF。</p>}
         </div>
 
         {/* Batch Export */}

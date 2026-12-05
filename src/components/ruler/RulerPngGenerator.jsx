@@ -1,4 +1,5 @@
 import { saveFile } from "@/lib/saveFile";
+import { setPngPrintDensity } from "@/lib/pngPrintDensity";
 // Generates a super high-resolution PNG of the full-bleed ruler.
 // All geometry mirrors the PDF export, but is drawn on a 2D canvas at the
 // requested pixel density (pxPerMm) so the centimeter scale stays physically
@@ -14,7 +15,7 @@ function lwPt(px, pt) {
   return Math.max(1, pt * px);
 }
 
-export function generateRulerPng({
+export async function generateRulerPng({
   font = "Arial, sans-serif", numberStyle = "arabic",
   fontSize = 6, fontWeight = "bold", lineStyle = "normal",
   showCalibBox = false, doubleSided = true, showNumbers = true,
@@ -139,8 +140,8 @@ export function generateRulerPng({
 
   // Download
   const dpi = Math.round(pxPerMm * 25.4);
-  canvas.toBlob((blob) => {
-    if (!blob) return;
-    saveFile(blob, `尺規_${rulerLengthCm}cm_${unit}_${dpi}dpi.png`);
-  }, "image/png");
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) throw new Error("PNG canvas export failed");
+  const png = setPngPrintDensity(new Uint8Array(await blob.arrayBuffer()), dpi);
+  await saveFile(png, `尺規_${rulerLengthCm}cm_${unit}_${dpi}dpi.png`);
 }
